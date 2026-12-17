@@ -1,36 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>holiday 26</title>
-  <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: grid;
-      place-items: center;
-      background: #faf9f7;
-      color: #14130f;
-      font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 12vw, 7rem);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      text-align: center;
-      padding: 0 1.5rem;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { background: #111110; color: #f4f2ee; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071127">
+  <meta name="description" content="Holiday Drop — a tiny Christmas pixel game. Catch the green gifts, dodge Ketchup Red!">
+  <title>Holiday Drop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1' y='4' width='14' height='11' fill='%232fbf71'/%3E%3Crect x='1' y='4' width='14' height='2' fill='%236fe5a1'/%3E%3Crect x='7' y='2' width='2' height='13' fill='%23ffd166'/%3E%3Crect x='4' y='1' width='3' height='3' fill='%23ffd166'/%3E%3Crect x='9' y='1' width='3' height='3' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <h1>holiday 26</h1>
+  <main class="shell">
+    <div class="stage" id="stage">
+      <canvas id="game" width="180" height="320" aria-label="Holiday Drop playfield. Move the bag to catch green gifts and dodge red ketchup bottles."></canvas>
+
+      <section class="overlay" id="startOverlay" aria-labelledby="gameTitle">
+        <div class="panel">
+          <h1 class="title" id="gameTitle">
+            <span class="title-top">Holiday</span>
+            <span class="title-drop">Drop</span>
+          </h1>
+          <p class="tagline">Catch the gifts. Dodge the ketchup.</p>
+          <ul class="legend">
+            <li>
+              <canvas class="icon" data-icon="green" width="36" height="36" aria-hidden="true"></canvas>
+              <span><strong class="good">Green gifts</strong> are yours to catch.<br>Miss 3 and you're out.</span>
+            </li>
+            <li>
+              <canvas class="icon" data-icon="red" width="36" height="36" aria-hidden="true"></canvas>
+              <span><strong class="bad">Ketchup Red</strong> ends the run instantly.<br>Do not grab it!</span>
+            </li>
+          </ul>
+          <button id="startBtn" class="btn" type="button">Start Game</button>
+          <p class="controls">Touch anywhere &bull; move the mouse<br>or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>A</kbd> <kbd>D</kbd></p>
+        </div>
+      </section>
+
+      <section class="overlay" id="pauseOverlay" aria-labelledby="pauseTitle" hidden>
+        <div class="panel panel-small">
+          <h2 class="title title-mid" id="pauseTitle">Paused</h2>
+          <p class="tagline">Take a cocoa break.</p>
+          <button id="resumeBtn" class="btn" type="button">Resume</button>
+        </div>
+      </section>
+
+      <section class="overlay" id="overOverlay" aria-labelledby="overTitle" hidden>
+        <div class="panel">
+          <h2 class="title title-mid gameover-title" id="overTitle">Game Over</h2>
+          <p class="reason" id="overReason">You grabbed a Ketchup Red present!</p>
+          <div class="scoreboard">
+            <div class="score-cell">
+              <span class="score-label">Score</span>
+              <span class="score-value" id="finalScore">0</span>
+            </div>
+            <div class="score-cell">
+              <span class="score-label">Best</span>
+              <span class="score-value" id="finalBest">0</span>
+            </div>
+          </div>
+          <p class="newbest" id="newBest" hidden>New best!</p>
+          <button id="restartBtn" class="btn" type="button">Play Again</button>
+        </div>
+      </section>
+
+      <button id="muteBtn" class="hud-btn" type="button" aria-pressed="false">Sound: On</button>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
 </body>
 </html>
